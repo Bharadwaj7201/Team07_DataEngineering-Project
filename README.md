@@ -152,55 +152,6 @@ Evaluation focuses on both data quality and pipeline correctness:<br>
 
 •	SNS alerts were tested via manual triggers to ensure notifications are delivered
 
-## Results Section
-
-### 1. Empirical Findings
-
-The final dashboards and queries revealed several key insights:<br>
-
-•	Long-Term Trends: Pollutants associated with traffic and combustion, such as NO₂ and CO, showed declining trends over the 23-year period, consistent with stricter emissions regulations and improved technology.
-
-•	Seasonality: Ozone (O₃) displayed strong seasonal peaks, with higher values in summer months, supporting the known relationship between heat, sunlight, and ozone formation.
-
-•	Geospatial Variation: Certain states, such as California and Arizona, consistently appeared as higher-pollution regions in geospatial visualizations, while other states showed relatively lower levels.
-
-### 2. Data Engineering Pipeline – Designed Schema
-   
-#### Data Ingestion – Tools and Applications<br>
-
-•	Source: Historical pollution CSV file (pollution_2000_2023.csv)<br>
-•	Ingestion Storage: Amazon S3 bucket (Raw Zone)<br>
-•	Metadata Registration: AWS Glue Crawler creating an entry in the Glue Data Catalog<br>
-
-#### Data Storage – Tools and Applications<br>
-
-•	Raw Zone: S3 folder for original CSV uploads
-•	Processed Zone: S3 folder processed_data/ containing cleaned CSVs
-•	Metadata Store: AWS Glue Data Catalog
-
-#### Data Processing – Tools and Applications
-•	ETL Engine: AWS Glue ETL Job (PySpark on serverless Spark)<br>
-
-•	Transformations:<br>
-   o	Column renaming from generic (col1, col2) to semantic names (date, state,  
-   pollutants)<br>
-   o	Column pruning from 28 to 12 attributes<br>
-   o	Filtering of invalid/header rows<br>
-   
-•	Analytics Engine: Amazon Athena for SQL queries on curated data<br>
-
-### Data Consumption – Your App (Tools and Applications)
-•	Visualization Tool: Microsoft Power BI (Desktop), connected via exported CSV from Athena results<br>
-•	Users: Students, instructors, and potential policymakers interested in long-term, seasonal, and spatial pollution trends<br>
-
-### Model Deployment – Deployable Environment
-•	While no machine learning model was deployed, the project demonstrates a deployable analytics environment:<br>
-
-   o	ETL jobs can be scheduled in AWS Glue<br>
-   o	Athena tables can be reused by BI tools or APIs<br>
-   o	SNS allows operational notifications<br>
-   
-•	This environment could easily host trained ML models in the future (e.g., forecasting pollution levels).
 
 ## Data Visualization – Comprehensive Visualizations
 <img width="497" height="280" alt="image" src="https://github.com/user-attachments/assets/53200b12-2f7d-4af9-87d6-f9a30d6230b5" /><br>
@@ -278,7 +229,7 @@ Together, the team ensured that all phases of the project—from ingestion and t
 •	Course lecture materials and AWS documentation (Glue, S3, Athena, SNS)<br>
 •	Power BI official documentation for data modeling and visualization<br>
 •	Pollution dataset source: (Add exact dataset name / URL / agency here, e.g., “U.S. Environmental Protection Agency – Air Quality data (2000–2023)”)
-\
+
 
 
 
