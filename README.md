@@ -1,10 +1,6 @@
 ### Team-07-Data-Engineering-Project
 # U.S. Urban Air Quality Analytics
 
-## Executive Summary
-This project delivers an end-to-end, serverless, and scalable data engineering pipeline on AWS to process 23 years of U.S. air pollution records. The architecture spans an S3-based Data Lake, automated metadata management with AWS Glue Crawlers, and schema-repairing ETL pipelines built using Glue PySpark. Raw CSV files are cleaned, standardized, and transformed into a curated Processed Zone, enabling consistent analytics without managing any infrastructure.
-On top of this foundation, a Lakehouse-style analytics layer was implemented using Amazon Athena for interactive SQL queries directly on S3. The curated datasets feed into Power BI dashboards for temporal, seasonal, and geospatial insights across pollutants like NO₂, SO₂, CO, and O₃, while AWS SNS provides automated alerting on abnormal pollution levels. The system reveals long-term declining trends in traffic-related pollutants and strong seasonal ozone patterns. Overall, the architecture is modular, production-ready, and easily adaptable to other large-scale environmental datasets—turning raw data into reliable, actionable intelligence.
-
 ## Abstract
 This project designs and implements an end-to-end serverless data pipeline for analyzing U.S. air pollution data spanning 2000–2023. Using Amazon Web Services (AWS) and Microsoft Power BI, the pipeline ingests raw CSV files into a Data Lake, transforms them into a clean analytical dataset, and exposes the results through interactive dashboards and alert notifications.
 The architecture is organized into four phases. 
@@ -27,13 +23,6 @@ This project focuses on building a distributed, serverless data pipeline on AWS 
 
 The primary objective is to demonstrate how a robust, production-style pipeline can be constructed for an academic project while adhering to best practices in data engineering: separation of concerns, schema-on-read, serverless compute, and modular design. The resulting system supports flexible analytics, including time-series trends, seasonal effects, and geospatial comparisons between states.
 
-## Review of available research
-
-Prior work in environmental informatics and air quality analytics has shown that long-term pollutant monitoring is crucial for understanding trends in emissions, regulatory impacts, and health outcomes. Public datasets, such as those published by national environmental agencies, provide detailed pollutant measurements but typically in raw tabular formats. Research and industry practice increasingly emphasize the use of cloud-based data lakes and Lakehouse architectures to handle the volume, variety, and velocity of such data.<br>
-
-In parallel, the field of data engineering has shifted toward serverless and managed services, reducing the overhead of maintaining physical or virtual infrastructure. Tools like AWS Glue and Amazon Athena allow engineers to run large-scale ETL and analytics jobs without provisioning clusters, making them ideal for both production and educational environments.<br>
-
-This project is positioned at the intersection of these two trends: it applies modern cloud data engineering patterns to an environmental pollution dataset. Instead of focusing on advanced predictive models, the emphasis is on designing a reusable, scalable architecture that can support many types of analytical or machine learning workloads in the future.
 
 ## Methodology 
 We follow a pipeline-oriented methodology inspired by CRISP-DM and adapted to a Data Lakehouse context.<br>
@@ -141,7 +130,8 @@ The final dashboards and queries revealed several key insights:<br>
 •	This environment could easily host trained ML models in the future (e.g., forecasting pollution levels).
 
 ## Data Visualization – Comprehensive Visualizations
-<img width="497" height="280" alt="image" src="https://github.com/user-attachments/assets/53200b12-2f7d-4af9-87d6-f9a30d6230b5" />
+<img width="497" height="280" alt="image" src="https://github.com/user-attachments/assets/53200b12-2f7d-4af9-87d6-f9a30d6230b5" /><br>
+
 This dashboard visualizes long-term pollutant trends, seasonal ozone intensity, traffic-related pollutant correlations, and geospatial pollution hotspots across the United States.<br>
 
 ### 1. Long-Term Trends (2000–2023)
@@ -189,10 +179,6 @@ o	Athena external tables created and tested<br>
 o	Power BI files created with configured visuals<br>
 o	SNS topic and subscription configured, tested with sample alerts<br>
 
-## Discussion
-The results demonstrate that a serverless Data Lakehouse architecture is well-suited for long-term environmental analytics. By combining S3, Glue, and Athena, the system removes the need for permanent database clusters, making it both cost-efficient and easier to maintain. The successful repair of schema issues and the creation of a curated Processed Zone show that ETL logic can reliably transform messy raw files into clean analytical tables.<br>
-
-The analytical findings from Power BI visualizations align with established environmental knowledge, which indirectly validates the data pipeline. Observed declines in NO₂ and CO suggest the impact of improved emissions regulations, while persistent seasonal ozone behavior highlights ongoing challenges with photochemical smog. The geospatial analysis reveals which regions face higher pollution burdens, suggesting areas where targeted interventions may be needed.
 
 ## Conclusion
 This project successfully implemented a full end-to-end distributed data engineering pipeline for U.S. air pollution data using AWS and Power BI. Starting from raw CSV ingestion into an Amazon S3 Data Lake, the system applied AWS Glue Crawlers and ETL jobs to clean and curate the data, then exposed it to Amazon Athena for serverless SQL analytics. Microsoft Power BI dashboards and AWS SNS alerts formed the visualization and deployment layer, turning technical infrastructure into actionable insights.<br>
