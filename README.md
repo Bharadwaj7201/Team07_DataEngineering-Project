@@ -1,4 +1,4 @@
-### Team-07-Data-Engineering-Project
+
 # 🌤️ US Urban Air Quality Analytics
 
 ## Abstract
